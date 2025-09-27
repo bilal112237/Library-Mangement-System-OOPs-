@@ -8,7 +8,9 @@ public class Library {
     private int totalBooks;
     private int borrowedBooks;
 
-    private ArrayList<Book> books = new ArrayList<>();
+    protected ArrayList<Book> books = new ArrayList<>();
+    protected ArrayList<User> users = new ArrayList<>();
+    protected ArrayList<Transactions> transactions = new ArrayList<>();
 
     public void showInventory(){
         System.out.println("Total Books: " + totalBooks);
@@ -16,7 +18,21 @@ public class Library {
             b.showDetails();
             System.out.println();
         }
-    };
+    }
+
+    public void showUsers(){
+        for (User u: users){
+            u.showDetails();
+            System.out.println();
+        }
+    }
+
+    public void showTransactions(){
+        for (Transactions t: transactions){
+            t.showDetails();
+            System.out.println();
+        }
+    }
 
     public Book searchBook(String searchId){
         for (Book b: books){
@@ -27,9 +43,19 @@ public class Library {
         return null;
     }
 
-    public void add(Book b){
-        totalBooks += 1;
+    public void addBook(Book b){
+        totalBooks += b.getCopies();
         books.add(b);
+    }
+
+    //User Registration
+    public void addUser(User u){
+        users.add(u);
+    }
+
+    //Transactions ADD
+    public void addTransaction(Transactions t){
+        transactions.add(t);
     }
 
     public void borrowBooks(String searchId, int copies){
