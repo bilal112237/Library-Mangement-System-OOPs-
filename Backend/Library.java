@@ -21,10 +21,12 @@ public class Library {
     }
 
     public void showUsers(){
+        if (users.isEmpty())
+            System.out.println("Found No users");
         for (User u: users){
             u.showDetails();
-            System.out.println();
         }
+            System.out.println("Last User");
     }
 
     public void showTransactions(){
@@ -32,6 +34,9 @@ public class Library {
             t.showDetails();
             System.out.println();
         }
+        if (transactions == null)
+            System.out.println("No transactions found");
+
     }
 
     public Book searchBook(String searchId){
@@ -46,10 +51,11 @@ public class Library {
     public void addBook(Book b){
         totalBooks += b.getCopies();
         books.add(b);
+        System.out.println("Book Has Been Added Successfully!");
     }
 
     //User Registration
-    public void addUser(User u){
+    public void regUser(User u){
         users.add(u);
     }
 

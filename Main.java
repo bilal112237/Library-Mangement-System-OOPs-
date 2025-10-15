@@ -16,6 +16,8 @@ public class Main {
 
     static Scanner sc= new Scanner(System.in);
 
+    public static Library lib = new Library();
+
     static Library library = new Library();
     static User user = new User();
     static Transactions transaction = new Transactions();
@@ -28,6 +30,17 @@ public class Main {
 
     public static void main(String[] args) {
 //        test();
+
+        //Connecting lib (Object Reference) of DataHandler From Library CLass
+        lib = DataHandler.library;
+
+
+        //Reading Files
+        DataHandler.readUsersFile();
+        DataHandler.readTransactionsFile();
+        DataHandler.readBooksFile();
+        System.out.println("Files Are Read!");
+
 
         while (true)
         {
@@ -44,7 +57,7 @@ public class Main {
                     break;
                 case 2:
                     book = getDetails("Borrow");
-                    user.addBrw(book); //Borrowed Book
+                    user.borrowBooks(book); //Borrowed Book
                     library.borrowBooks(searchId,copies);
                     //AddTransactions
                     transaction = addTransaction(user);
@@ -52,14 +65,14 @@ public class Main {
                     break;
                 case 3:
                     book = getDetails("Return");
-                    user.returnBrw(book);
+                    user.returnBooks(book);
                     library.returnBooks(searchId,copies);
                     //AddTransactions
                     transaction = addTransaction(user); //Adding User(In array list) To Transactions
                     library.addTransaction(transaction);
                     break;
                 case 4:
-                    library.showInventory();
+                    lib.showInventory();
                     break;
                 case 5:
                     //Register User
@@ -78,27 +91,27 @@ public class Main {
                     }
                     user.setId("Lib_user#"+id);
                     user.setName(name);
-                    library.addUser(user);
+                    library.regUser(user);
                     break;
                 case 6:
                     //Display All Users History
-                    library.showUsers();
+                    lib.showUsers();
                     break;
                 case 7:
                     //Display Transaction History
-                    library.showTransactions();
+                    lib.showTransactions();
                     break;
                 case 8:
                     String str = Utility.userStr();
-                    DataHandler.addRecord(1,str);
+                    DataHandler.addRecord(1);
                     System.out.println("Users saved!");
 
                     str = Utility.userStr();
-                    DataHandler.addRecord(2,str);
+                    DataHandler.addRecord(2);
                     System.out.println("Transactions saved!");
 
                     str = Utility.userStr();
-                    DataHandler.addRecord(3,str);
+                    DataHandler.addRecord(3);
                     System.out.println("Books saved!");
 
                     System.exit(0);

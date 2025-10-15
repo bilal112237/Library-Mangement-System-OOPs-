@@ -14,6 +14,11 @@ public class Transactions {
 
     }
 
+    public Transactions (User user, String dateBrw,String dueDate){
+        this.user = user;
+        this.dateBrw = dateBrw;
+        this.dueDate = dueDate;
+    }
     public void showDetails(){
         user.showDetails();
         System.out.println("Date Borrowed: " + dateBrw);

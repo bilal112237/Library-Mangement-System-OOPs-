@@ -13,12 +13,22 @@ public class Book {
     public Book(){
 
     }
-
-    public Book(String id,String title,String author,int copies){
+    // Constructor for basic Book (without bCopies)
+    public Book(String id, String title, String author, int copies) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.copies = copies;
+        this.bCopies = 0; // default value
+    }
+
+    // Constructor for B (with bCopies)
+    public Book(String id, String title, String author, int copies, int bCopies) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.copies = copies;
+        this.bCopies = bCopies;
     }
 
     public Book(int id){
